@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Louvorzão Madureira</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Rajdhani:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>:root{--c-bg:#1a0808;--c-bg2:#210a0a;--c-card:#220c0c;--c-card2:#2a1212;--c-card3:#361515;--c-cifra-bg:#181414;--c-accent:rgb(192,21,21);--c-accent-dark:rgb(139,13,13);--c-title:rgb(245,192,48);--c-accent-a15:rgba(192,21,21,0.15);--c-accent-a2:rgba(192,21,21,0.2);--c-accent-a25:rgba(192,21,21,0.25);--c-accent-a3:rgba(192,21,21,0.3);--c-accent-a4:rgba(192,21,21,0.4);--c-accent-a5:rgba(192,21,21,0.5);--c-accent-a55:rgba(192,21,21,0.55);--c-accent-a75:rgba(192,21,21,0.75);--c-accent-bright-a4:rgba(220,50,50,0.4);--c-accent-bright-a5:rgba(220,50,50,0.5);}[data-tema="prata"]{--c-accent:rgb(196,201,209);--c-accent-dark:rgb(138,143,153);--c-title:rgb(240,240,240);--c-accent-a15:rgba(196,201,209,0.15);--c-accent-a2:rgba(196,201,209,0.2);--c-accent-a25:rgba(196,201,209,0.25);--c-accent-a3:rgba(196,201,209,0.3);--c-accent-a4:rgba(196,201,209,0.4);--c-accent-a5:rgba(196,201,209,0.5);--c-accent-a55:rgba(196,201,209,0.55);--c-accent-a75:rgba(196,201,209,0.75);--c-accent-bright-a4:rgba(214,219,224,0.4);--c-accent-bright-a5:rgba(214,219,224,0.5);}[data-tema="dourado"]{--c-accent:rgb(212,160,23);--c-accent-dark:rgb(156,116,16);--c-title:rgb(245,240,224);--c-accent-a15:rgba(212,160,23,0.15);--c-accent-a2:rgba(212,160,23,0.2);--c-accent-a25:rgba(212,160,23,0.25);--c-accent-a3:rgba(212,160,23,0.3);--c-accent-a4:rgba(212,160,23,0.4);--c-accent-a5:rgba(212,160,23,0.5);--c-accent-a55:rgba(212,160,23,0.55);--c-accent-a75:rgba(212,160,23,0.75);--c-accent-bright-a4:rgba(232,195,74,0.4);--c-accent-bright-a5:rgba(232,195,74,0.5);}*{box-sizing:border-box;margin:0;padding:0;} body{font-family:'Inter',sans-serif;background:var(--c-bg);color:#fff;min-height:100vh;} .hidden{display:none!important;} .spinner{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;animation:spin 0.7s linear infinite;vertical-align:middle;margin-right:6px;} @keyframes spin{to{transform:rotate(360deg);}} #loginScreen{min-height:100vh;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem 1.5rem;} .bg-img{position:fixed;inset:0;z-index:0;background-image:url('https://ssfzkllzwbhmtkfgxbis.supabase.co/storage/v1/object/public/assets/celular.png');background-size:cover;background-position:center top;} .overlay{position:fixed;inset:0;z-index:1;background:linear-gradient(to bottom,rgba(0,0,0,0.1) 0%,rgba(0,0,0,0.25) 40%,rgba(0,0,0,0.65) 75%,rgba(0,0,0,0.75) 100%);} .login-box{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;width:100%;max-width:320px;margin-top:55vh;} .inp{width:100%;padding:13px 18px;background:rgba(255,255,255,0.13);border:1px solid rgba(255,255,255,0.3);border-radius:6px;font-size:15px;font-family:'Inter',sans-serif;color:#fff;outline:none;backdrop-filter:blur(8px);margin-bottom:10px;} .inp::placeholder{color:rgba(255,255,255,0.6);} .inp:focus{border-color:rgba(220,160,50,0.8);background:rgba(255,255,255,0.18);} .inp:disabled{opacity:0.6;} .inp:-webkit-autofill,.inp:-webkit-autofill:hover,.inp:-webkit-autofill:focus,.inp:-webkit-autofill:active{-webkit-box-shadow:0 0 0 1000px rgba(20,10,0,0.55) inset!important;-webkit-text-fill-color:#fff!important;caret-color:#fff;transition:background-color 9999s ease-in-out 0s;} .login-form{width:100%;display:flex;flex-direction:column;align-items:center;} .btn-primary{width:100%;padding:14px;background:linear-gradient(135deg,var(--c-accent),var(--c-accent-dark));border:none;border-radius:6px;font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:700;letter-spacing:0.22em;color:#fff;cursor:pointer;text-transform:uppercase;box-shadow:0 4px 24px var(--c-accent-a55);margin-bottom:14px;transition:opacity 0.2s;} .btn-primary:disabled{opacity:0.7;cursor:not-allowed;} .link-forgot{font-size:12px;color:rgba(230,190,100,0.75);text-decoration:underline;cursor:pointer;} .msg{width:100%;padding:10px 14px;border-radius:6px;font-size:12px;text-align:center;margin-bottom:10px;display:none;} .msg.error{background:var(--c-accent-a75);border:1px solid var(--c-accent-bright-a5);color:#fff;display:block;} .msg.success{background:rgba(15,100,50,0.75);border:1px solid rgba(50,180,100,0.5);color:#fff;display:block;} #criarSenhaScreen{min-height:100vh;position:relative;display:none;flex-direction:column;align-items:center;justify-content:center;padding:2rem 1.5rem;} .criar-box{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;width:100%;max-width:320px;} .criar-titulo{font-family:'Cinzel Decorative',serif;font-size:18px;color:var(--c-title);text-align:center;margin-bottom:6px;} .criar-sub{font-size:12px;color:rgba(200,150,80,0.7);text-align:center;margin-bottom:24px;line-height:1.6;} #appScreen{display:none;min-height:100vh;background:var(--c-bg);padding-bottom:70px;} .topbar{background:var(--c-bg2);border-bottom:1px solid var(--c-accent-a25);padding:12px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:100;} .topbar-logo{font-family:'Cinzel Decorative',serif;font-size:13px;color:var(--c-title);flex:1;} .topbar-badge{font-size:10px;font-weight:700;padding:3px 8px;border-radius:4px;background:var(--c-accent-a5);color:var(--c-title);font-family:'Rajdhani',sans-serif;letter-spacing:0.1em;} .btn-sair{font-size:11px;color:#fff;background:var(--c-accent-a5);border:0.5px solid var(--c-accent-bright-a5);border-radius:4px;padding:4px 10px;cursor:pointer;font-weight:600;} .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:var(--c-bg2);border-top:1px solid var(--c-accent-a25);display:flex;z-index:100;} .nav-item{flex:1;display:flex;flex-direction:column;align-items:center;padding:10px 4px 8px;cursor:pointer;border:none;background:none;color:rgba(180,120,80,0.6);font-family:'Inter',sans-serif;transition:color 0.2s;} .nav-item.active{color:var(--c-title);} .nav-icon{font-size:20px;margin-bottom:3px;} .nav-label{font-size:9px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;} .page{display:none;padding:16px;} .page.active{display:block;} .page-title{font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:700;color:var(--c-title);letter-spacing:0.05em;margin-bottom:4px;} .page-sub{font-size:12px;color:rgba(180,120,80,0.7);margin-bottom:20px;} .card{background:var(--c-card);border:0.5px solid var(--c-accent-a25);border-radius:12px;padding:16px;margin-bottom:12px;} .card-title{font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:700;color:var(--c-title);margin-bottom:6px;} .card-sub{font-size:11px;color:rgba(180,120,80,0.7);} .ministro-card{background:linear-gradient(135deg,var(--c-card2),var(--c-bg2));border:1px solid rgba(245,180,30,0.3);border-radius:14px;padding:20px;margin-bottom:16px;text-align:center;} .ministro-icon{font-size:32px;margin-bottom:8px;} .ministro-label{font-size:11px;color:rgba(200,150,80,0.7);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:6px;} .ministro-nome{font-family:'Rajdhani',sans-serif;font-size:22px;font-weight:700;color:var(--c-title);margin-bottom:6px;} .ministro-semana{font-size:11px;color:rgba(180,120,80,0.6);margin-bottom:14px;} .btn-assumir{background:linear-gradient(135deg,var(--c-accent),var(--c-accent-dark));border:none;border-radius:8px;padding:12px 28px;font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:700;letter-spacing:0.15em;color:#fff;cursor:pointer;text-transform:uppercase;} .btn-assumir:disabled{opacity:0.5;cursor:not-allowed;} .resumo-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;} .resumo-item{background:var(--c-card);border:0.5px solid var(--c-accent-a2);border-radius:10px;padding:14px;text-align:center;} .resumo-num{font-family:'Rajdhani',sans-serif;font-size:28px;font-weight:700;color:var(--c-title);} .resumo-desc{font-size:10px;color:rgba(180,120,80,0.7);text-transform:uppercase;letter-spacing:0.1em;} .btn-sec{background:var(--c-accent-a15);border:0.5px solid var(--c-accent-a4);border-radius:8px;padding:10px 16px;font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:700;letter-spacing:0.1em;color:var(--c-title);cursor:pointer;text-transform:uppercase;width:100%;margin-bottom:10px;} .btn-small{background:var(--c-accent-a2);border:0.5px solid var(--c-accent-a4);border-radius:6px;padding:6px 12px;font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:700;color:var(--c-title);cursor:pointer;text-transform:uppercase;} .btn-danger{background:var(--c-accent-a3);border:0.5px solid var(--c-accent-bright-a4);border-radius:6px;padding:6px 12px;font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:700;color:#ff6060;cursor:pointer;} .btn-whatsapp{background:linear-gradient(135deg,#128C7E,#075E54);border:none;border-radius:8px;padding:13px 20px;font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:700;letter-spacing:0.1em;color:#fff;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;} .louvor-item{background:var(--c-card);border:0.5px solid var(--c-accent-a2);border-radius:10px;padding:14px;margin-bottom:10px;display:flex;align-items:center;gap:12px;} .louvor-num{width:28px;height:28px;border-radius:50%;background:var(--c-title);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#0a0000;flex-shrink:0;} .louvor-info{flex:1;} .louvor-nome{font-size:14px;font-weight:600;color:#fff;} .louvor-artista{font-size:11px;color:rgba(180,120,80,0.7);} .louvor-tom{font-size:13px;font-weight:700;color:var(--c-accent);margin-right:8px;} .louvor-actions{display:flex;gap:6px;align-items:center;} .form-group{margin-bottom:14px;} .form-label{font-size:11px;font-weight:600;color:rgba(200,150,80,0.8);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:6px;display:block;} .form-inp{width:100%;padding:11px 14px;background:var(--c-card2);border:0.5px solid var(--c-accent-a4);border-radius:8px;font-size:14px;font-family:'Inter',sans-serif;color:#fff;outline:none;} .form-inp:focus{border-color:rgba(245,180,30,0.5);} .form-inp option{background:var(--c-card2);} .form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;} .cifra-header{background:var(--c-card2);border-bottom:1px solid var(--c-accent-a2);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:52px;z-index:50;} .cifra-titulo{font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:700;color:var(--c-title);} .cifra-artista{font-size:11px;color:rgba(180,120,80,0.7);} .tom-ctrl{display:flex;align-items:center;gap:8px;} .tom-btn{background:var(--c-card3);border:0.5px solid var(--c-accent-a5);border-radius:6px;color:var(--c-title);font-size:18px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;} .tom-val{font-size:16px;font-weight:700;color:var(--c-title);min-width:28px;text-align:center;} .cifra-body{padding:16px;font-family:monospace;font-size:14px;line-height:2.2;white-space:pre-wrap;} .chord{color:#E06020;font-weight:700;} .section-tag{color:#555;font-size:12px;} .musico-item{background:var(--c-card);border:0.5px solid var(--c-accent-a2);border-radius:10px;padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;gap:12px;} .musico-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--c-accent),var(--c-accent-dark));display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;flex-shrink:0;} .musico-info{flex:1;} .musico-nome{font-size:14px;font-weight:600;color:#fff;} .musico-funcao{font-size:11px;color:rgba(200,150,80,0.7);} .funcao-badge{font-size:10px;font-weight:700;padding:3px 8px;border-radius:4px;background:var(--c-accent-a3);color:var(--c-title);font-family:'Rajdhani',sans-serif;} .log-item{background:var(--c-card);border:0.5px solid var(--c-accent-a15);border-radius:8px;padding:10px 14px;margin-bottom:6px;} .log-topo{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;} .log-user{font-size:12px;font-weight:600;color:var(--c-title);} .log-hora{font-size:10px;color:rgba(180,120,80,0.5);} .log-acao{font-size:12px;color:rgba(200,160,100,0.8);} .log-detalhe{font-size:11px;color:rgba(180,120,80,0.5);margin-top:2px;} .log-filtros{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;} .log-filtro{font-size:11px;font-weight:600;padding:5px 12px;border-radius:20px;border:0.5px solid var(--c-accent-a4);background:transparent;color:rgba(200,150,80,0.7);cursor:pointer;} .log-filtro.active{background:var(--c-accent-a3);color:var(--c-title);border-color:rgba(245,180,30,0.4);} .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:500;display:flex;align-items:flex-end;justify-content:center;} .modal{background:var(--c-card);border:0.5px solid var(--c-accent-a3);border-radius:16px 16px 0 0;padding:20px;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;} .modal-title{font-family:'Rajdhani',sans-serif;font-size:18px;font-weight:700;color:var(--c-title);margin-bottom:16px;} .modal-actions{display:flex;gap:10px;margin-top:16px;} #telaConsulta{position:fixed;inset:0;background:var(--c-cifra-bg);z-index:300;overflow-y:auto;padding-bottom:20px;} .empty{text-align:center;padding:40px 20px;color:rgba(180,120,80,0.5);} .empty-icon{font-size:40px;margin-bottom:12px;} .empty-text{font-size:13px;} .agenda-item{background:var(--c-card);border:0.5px solid var(--c-accent-a2);border-radius:10px;padding:12px 14px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start;} .agenda-data{background:linear-gradient(135deg,var(--c-accent),var(--c-accent-dark));border-radius:8px;padding:6px 8px;text-align:center;min-width:44px;flex-shrink:0;} .agenda-data-dia{font-size:10px;font-weight:700;color:#fff;line-height:1;text-transform:uppercase;} .agenda-data-num{font-size:16px;font-weight:700;color:#fff;line-height:1.3;} .agenda-info{flex:1;min-width:0;} .agenda-nome{font-size:14px;font-weight:600;color:#fff;} .agenda-meta{font-size:11px;color:rgba(180,120,80,0.7);margin-top:2px;} .agenda-criador{font-size:10px;color:rgba(180,120,80,0.5);margin-top:4px;} .agenda-actions{margin-top:6px;} .agenda-cat{font-size:10px;font-weight:700;padding:3px 8px;border-radius:4px;font-family:'Rajdhani',sans-serif;white-space:nowrap;flex-shrink:0;} .agenda-cat-culto{background:rgba(245,180,30,0.2);color:var(--c-title);} .agenda-cat-reuniao{background:var(--c-accent-a25);color:#ff8080;} .agenda-cat-oracao{background:rgba(224,96,32,0.2);color:#E06020;} .agenda-cat-social{background:rgba(50,150,100,0.2);color:#5fd0a0;} .agenda-cat-outro{background:rgba(150,150,150,0.15);color:#aaa;} .dia-chip{background:var(--c-accent-a15);border:0.5px solid var(--c-accent-a4);border-radius:6px;color:rgba(200,150,80,0.7);font-size:11px;padding:6px 10px;cursor:pointer;font-family:'Inter',sans-serif;} .dia-chip.active{background:var(--c-accent);color:#fff;border-color:var(--c-accent);} .toggle-switch{width:36px;height:20px;background:var(--c-accent-a3);border-radius:10px;position:relative;display:inline-block;transition:background 0.15s;} .toggle-dot{width:16px;height:16px;background:#fff;border-radius:50%;position:absolute;top:2px;left:2px;transition:left 0.15s;} .check-row{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,0.04);border:0.5px solid var(--c-accent-a25);border-radius:8px;padding:10px 12px;margin-bottom:6px;cursor:pointer;} .check-row.active{background:var(--c-accent-a15);border-color:var(--c-accent);} .check-box{width:18px;height:18px;border-radius:4px;border:1.5px solid rgba(255,255,255,0.3);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;} .check-row.active .check-box{background:var(--c-accent);border-color:var(--c-accent);} .check-label{color:#fff;font-size:13px;font-weight:500;} .tema-item{background:var(--c-card);border:2px solid transparent;border-radius:12px;padding:14px;margin-bottom:12px;display:flex;align-items:center;gap:14px;cursor:pointer;} .tema-item.active{border-color:var(--c-accent);} .tema-bolinha{width:40px;height:40px;border-radius:50%;flex-shrink:0;} .tema-info{flex:1;} .tema-nome{color:#fff;font-size:14px;font-weight:600;} .tema-desc{color:rgba(180,120,80,0.7);font-size:11px;margin-top:2px;} .tema-check{color:var(--c-accent);font-size:20px;}</style>
+</head>
+<body>
+
+
+<div id="loginScreen">
+  <div class="bg-img"></div>
+  <div class="overlay"></div>
+  <div class="login-box">
+    <div class="msg" id="msgLogin"></div>
+    <form class="login-form" id="loginForm" autocomplete="on" onsubmit="event.preventDefault(); fazerLogin();">
+      <input class="inp" type="email" name="email" id="emailInp" placeholder="Login (e-mail)" autocomplete="email" required/>
+      <input class="inp" type="password" name="password" id="passInp" placeholder="Senha" autocomplete="current-password" required/>
+      <button class="btn-primary" id="btnEntrar" type="submit">Entrar</button>
+    </form>
+    <span class="link-forgot" onclick="esqueceuSenha()">Esqueci minha senha</span>
+  </div>
+</div>
+
+
+<div id="criarSenhaScreen">
+  <div class="bg-img"></div>
+  <div class="overlay"></div>
+  <div class="criar-box">
+    <div style="font-size:48px;margin-bottom:16px;">🎵</div>
+    <div class="criar-titulo">Bem-vindo ao<br>Louvorzão Madureira!</div>
+    <div class="criar-sub">Você foi convidado para o app do ministério.<br>Crie sua senha para acessar.</div>
+    <div class="msg" id="msgCriar"></div>
+    <input class="inp" type="password" id="novaSenha" placeholder="Nova senha (mínimo 6 caracteres)" autocomplete="new-password"/>
+    <input class="inp" type="password" id="confirmarSenha" placeholder="Confirmar senha" autocomplete="new-password"/>
+    <button class="btn-primary" id="btnCriarSenha" onclick="criarSenha()">Criar Senha e Entrar</button>
+  </div>
+</div>
+
+
+<div id="appScreen">
+  <div class="topbar">
+    <div class="topbar-logo">Louvorzão Madureira</div>
+    <span class="topbar-badge" id="topBadge" onclick="abrirModalPerfil(meuMusicoId)" style="cursor:pointer;">MÚSICO</span>
+    <button class="btn-sair" onclick="abrirModalTema()" style="font-size:14px;">⚙️</button>
+    <button class="btn-sair" onclick="fazerLogout()">Sair</button>
+  </div>
+
+  
+  <div class="page active" id="pageDash">
+    <div class="page-title" id="dashGreeting">Olá! 👋</div>
+    <div class="page-sub" id="dashSub">Ministério de Louvor Madureira</div>
+    <div class="ministro-card">
+      <div class="ministro-icon">🎵</div>
+      <div class="ministro-label">Ministro da Semana</div>
+      <div class="ministro-nome" id="ministroNome">Em aberto</div>
+      <div class="ministro-semana" id="ministroSemana"></div>
+      <button class="btn-assumir" id="btnAssumir" onclick="assumirMinistro()">Assumir esta semana</button>
+    </div>
+    <div class="resumo-grid">
+      <div class="resumo-item"><div class="resumo-num" id="numMusicas">0</div><div class="resumo-desc">Músicas</div></div>
+      <div class="resumo-item"><div class="resumo-num" id="numMusicos">0</div><div class="resumo-desc">Músicos</div></div>
+    </div>
+    <div class="card">
+      <div class="card-title">⛪ Próximo Culto</div>
+      <div id="proximoCulto" class="card-sub">Nenhum culto cadastrado</div>
+    </div>
+    <div id="admCultoSection" class="hidden">
+      <button class="btn-sec" onclick="abrirModalCulto()">+ Criar Culto</button>
+    </div>
+  </div>
+
+  
+  <div class="page" id="pageRep">
+    <div class="page-title">Repertório</div>
+    <div class="page-sub">Músicas desta semana</div>
+    <div id="admRepSection" class="hidden">
+      <button class="btn-sec" onclick="abrirModalLouvor()">+ Adicionar Música</button>
+    </div>
+    <div id="listaLouvores">
+      <div class="empty"><div class="empty-icon">🎵</div><div class="empty-text">Nenhuma música ainda</div></div>
+    </div>
+  </div>
+
+  
+  <div class="page" id="pageCifra">
+    <div class="page-title">Cifras</div>
+    <div class="page-sub">Toque para abrir</div>
+    <div id="listaCifras">
+      <div class="empty"><div class="empty-icon">🎸</div><div class="empty-text">Adicione músicas no Repertório</div></div>
+    </div>
+  </div>
+
+  
+  <div class="page" id="pageEscala">
+    <div class="page-title">Escala</div>
+    <div class="page-sub" id="escalaInfo">Próximo culto</div>
+    <div class="card">
+      <div class="card-title">🎼 Músicos do Ministério</div>
+      <div id="listaMusicosFuncoes"></div>
+    </div>
+    <div id="admEscalaSection" class="hidden">
+      <button class="btn-sec" onclick="abrirModalEscala()">+ Escalar Músico</button>
+    </div>
+    <div id="listaEscala">
+      <div class="empty"><div class="empty-icon">📅</div><div class="empty-text">Nenhum músico escalado</div></div>
+    </div>
+    <div id="admWhatsSection" class="hidden">
+      <button class="btn-whatsapp" onclick="enviarWhatsApp()">📱 Enviar Escala no WhatsApp</button>
+    </div>
+  </div>
+
+  
+  <div class="page" id="pageAgenda">
+    <div class="page-title">🗓️ Agenda</div>
+    <div class="page-sub">Eventos do ministério e da igreja</div>
+    <button class="btn-sec" onclick="abrirModalAgenda()">+ Novo Evento</button>
+    <div class="log-filtros">
+      <button class="log-filtro active" onclick="filtrarAgenda('todos',this)">Todos</button>
+      <button class="log-filtro" onclick="filtrarAgenda('Culto',this)">Culto</button>
+      <button class="log-filtro" onclick="filtrarAgenda('Reunião',this)">Reunião</button>
+      <button class="log-filtro" onclick="filtrarAgenda('Oração',this)">Oração</button>
+      <button class="log-filtro" onclick="filtrarAgenda('Social',this)">Social</button>
+    </div>
+    <div id="listaAgenda">
+      <div class="empty"><div class="empty-icon">🗓️</div><div class="empty-text">Nenhum evento ainda</div></div>
+    </div>
+  </div>
+
+  
+  <div class="page" id="pageLogs">
+    <div class="page-title">📋 Logs</div>
+    <div class="page-sub">Atividade do ministério</div>
+    <div class="log-filtros">
+      <button class="log-filtro active" onclick="filtrarLogs('todos',this)">Todos</button>
+      <button class="log-filtro" onclick="filtrarLogs('login',this)">Logins</button>
+      <button class="log-filtro" onclick="filtrarLogs('repertorio',this)">Repertório</button>
+      <button class="log-filtro" onclick="filtrarLogs('cifra',this)">Cifras</button>
+      <button class="log-filtro" onclick="filtrarLogs('escala',this)">Escala</button>
+    </div>
+    <div id="listaLogs">
+      <div class="empty"><div class="empty-icon">📋</div><div class="empty-text">Nenhum log ainda</div></div>
+    </div>
+  </div>
+</div>
+
+
+<div class="bottom-nav hidden" id="bottomNav">
+  <button class="nav-item active" onclick="navegar('Dash',0)"><div class="nav-icon">🏠</div><div class="nav-label">Início</div></button>
+  <button class="nav-item" onclick="navegar('Rep',1)"><div class="nav-icon">🎵</div><div class="nav-label">Repertório</div></button>
+  <button class="nav-item" onclick="navegar('Cifra',2)"><div class="nav-icon">🎸</div><div class="nav-label">Cifras</div></button>
+  <button class="nav-item" onclick="navegar('Escala',3)"><div class="nav-icon">📅</div><div class="nav-label">Escala</div></button>
+  <button class="nav-item" onclick="navegar('Agenda',4)"><div class="nav-icon">🗓️</div><div class="nav-label">Agenda</div></button>
+  <button class="nav-item hidden" id="navLogs" onclick="navegar('Logs',5)"><div class="nav-icon">📋</div><div class="nav-label">Logs</div></button>
+</div>
+
+
+<div id="telaConsulta" class="hidden">
+  <div class="cifra-header">
+    <div>
+      <div class="cifra-titulo" id="cifraTitulo"></div>
+      <div class="cifra-artista" id="cifraArtista"></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="tom-ctrl">
+        <button class="tom-btn" onclick="transporTom(-1)">−</button>
+        <div class="tom-val" id="tomAtual">A</div>
+        <button class="tom-btn" onclick="transporTom(+1)">+</button>
+      </div>
+      <button onclick="fecharCifra()" style="background:none;border:none;color:var(--c-title);font-size:22px;cursor:pointer;">✕</button>
+    </div>
+  </div>
+  <div class="cifra-body" id="cifraBody"></div>
+</div>
+
+
+<div class="modal-bg hidden" id="modalCulto">
+  <div class="modal">
+    <div class="modal-title">Criar Culto</div>
+    <div class="form-group"><label class="form-label">Data</label><input class="form-inp" type="date" id="inpDataCulto"/></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Tipo</label>
+        <select class="form-inp" id="inpTipoCulto">
+          <option>Domingo Noite</option><option>Domingo Manhã</option>
+          <option>Quarta-feira</option><option>Sábado</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">Tom Geral</label>
+        <select class="form-inp" id="inpTomCulto">
+          <option>A</option><option>A#</option><option>B</option><option>C</option>
+          <option>C#</option><option>D</option><option>D#</option><option>E</option>
+          <option>F</option><option>F#</option><option>G</option><option>G#</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-primary" onclick="salvarCulto()" style="margin-bottom:0;">Salvar</button>
+      <button class="btn-sec" onclick="fecharModal('modalCulto')" style="margin-bottom:0;">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal-bg hidden" id="modalLouvor">
+  <div class="modal">
+    <div class="modal-title">Adicionar Música</div>
+    <div class="form-group"><label class="form-label">Nome da Música</label><input class="form-inp" id="inpNomeLouvor" placeholder="Ex: Grande É o Senhor"/></div>
+    <div class="form-group"><label class="form-label">Artista / Ministério</label><input class="form-inp" id="inpArtista" placeholder="Ex: Adhemar de Campos"/></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Tom</label>
+        <select class="form-inp" id="inpTom">
+          <option>A</option><option>A#</option><option>B</option><option>C</option>
+          <option>C#</option><option>D</option><option>D#</option><option>E</option>
+          <option>F</option><option>F#</option><option>G</option><option>G#</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">URL Cifra Club</label><input class="form-inp" id="inpUrl" placeholder="cifraclub.com.br/..."/></div>
+    </div>
+    <div class="form-group"><label class="form-label">Cifra (cole o texto do Cifra Club)</label><textarea class="form-inp" id="inpCifra" placeholder="Cole aqui a cifra completa..." rows="8" style="resize:vertical;font-family:monospace;font-size:12px;line-height:1.8;"></textarea></div>
+    <div class="modal-actions">
+      <button class="btn-primary" onclick="salvarLouvor()" style="margin-bottom:0;">Salvar</button>
+      <button class="btn-sec" onclick="fecharModal('modalLouvor')" style="margin-bottom:0;">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal-bg hidden" id="modalEscala">
+  <div class="modal">
+    <div class="modal-title">Escalar Músico</div>
+    <div class="form-group"><label class="form-label">Músico</label><select class="form-inp" id="inpMusico" onchange="atualizarFuncoesDoMusico()"></select></div>
+    <div class="form-group"><label class="form-label">Função no Culto</label>
+      <div id="chipsFuncaoEscala" style="display:flex;gap:8px;flex-wrap:wrap;">
+        <span style="color:rgba(180,120,80,0.6);font-size:12px;">Selecione um músico primeiro</span>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-primary" onclick="salvarEscala()" style="margin-bottom:0;">Escalar</button>
+      <button class="btn-sec" onclick="fecharModal('modalEscala')" style="margin-bottom:0;">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal-bg hidden" id="modalFuncoesMusico">
+  <div class="modal">
+    <div class="modal-title" id="tituloFuncoesMusico">Funções</div>
+    <div class="page-sub" style="margin-bottom:12px;">Marque tudo que ele(a) sabe tocar/exercer</div>
+    <div id="listaCheckFuncoes"></div>
+    <div class="modal-actions">
+      <button class="btn-primary" onclick="salvarFuncoesMusico()" style="margin-bottom:0;">Salvar funções</button>
+      <button class="btn-sec" onclick="fecharModal('modalFuncoesMusico')" style="margin-bottom:0;">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg hidden" id="modalAgenda">
+  <div class="modal">
+    <div class="modal-title">Novo Evento</div>
+    <div class="form-group"><label class="form-label">Nome do Evento</label><input class="form-inp" id="inpNomeEvento" placeholder="Ex: Culto de Ensino"/></div>
+    <div class="form-group"><label class="form-label">Categoria</label>
+      <select class="form-inp" id="inpCategoriaEvento">
+        <option>Culto</option><option>Reunião</option><option>Oração</option><option>Social</option><option>Outro</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Data</label><input class="form-inp" type="date" id="inpDataEvento"/></div>
+      <div class="form-group"><label class="form-label">Horário</label><input class="form-inp" type="time" id="inpHorarioEvento"/></div>
+    </div>
+    <div class="form-group">
+      <label class="form-label" style="display:flex;align-items:center;justify-content:space-between;cursor:pointer;margin-bottom:10px;" onclick="toggleRecorrente()">
+        <span>Evento recorrente</span>
+        <span class="toggle-switch" id="recorrenteToggle" data-ativo="0"><span class="toggle-dot" id="recorrenteDot"></span></span>
+      </label>
+      <div id="diasSemanaBox" class="hidden" style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="dia-chip" data-dia="0" onclick="toggleDia(0,this)">Dom</button>
+        <button type="button" class="dia-chip" data-dia="1" onclick="toggleDia(1,this)">Seg</button>
+        <button type="button" class="dia-chip" data-dia="2" onclick="toggleDia(2,this)">Ter</button>
+        <button type="button" class="dia-chip" data-dia="3" onclick="toggleDia(3,this)">Qua</button>
+        <button type="button" class="dia-chip" data-dia="4" onclick="toggleDia(4,this)">Qui</button>
+        <button type="button" class="dia-chip" data-dia="5" onclick="toggleDia(5,this)">Sex</button>
+        <button type="button" class="dia-chip" data-dia="6" onclick="toggleDia(6,this)">Sáb</button>
+      </div>
+    </div>
+    <div class="form-group"><label class="form-label">Local (opcional)</label><input class="form-inp" id="inpLocalEvento" placeholder="Ex: Londrina"/></div>
+    <div class="form-group"><label class="form-label">Observação (opcional)</label><textarea class="form-inp" id="inpObsEvento" rows="2" placeholder="Detalhes adicionais..." style="resize:vertical;"></textarea></div>
+    <div class="modal-actions">
+      <button class="btn-primary" onclick="salvarEvento()" style="margin-bottom:0;">Salvar Evento</button>
+      <button class="btn-sec" onclick="fecharModal('modalAgenda')" style="margin-bottom:0;">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg hidden" id="modalTema">
+  <div class="modal">
+    <div class="modal-title">Escolher Tema</div>
+    <div id="listaTemas"></div>
+    <div class="modal-actions">
+      <button class="btn-sec" onclick="fecharModal('modalTema')" style="margin-bottom:0;">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg hidden" id="modalPerfil">
+  <div class="modal">
+    <div class="modal-title">Perfil</div>
+    <div style="display:flex;flex-direction:column;align-items:center;margin-bottom:20px;">
+      <div style="position:relative;">
+        <div class="musico-avatar" id="perfilAvatarWrap" style="width:84px;height:84px;font-size:32px;cursor:pointer;" onclick="document.getElementById('inpFotoPerfil').click()"></div>
+        <div id="perfilBtnCamera" style="position:absolute;bottom:0;right:0;width:28px;height:28px;border-radius:50%;background:var(--c-card);border:2px solid var(--c-bg);display:flex;align-items:center;justify-content:center;cursor:pointer;" onclick="document.getElementById('inpFotoPerfil').click()">📷</div>
+        <input type="file" id="inpFotoPerfil" accept="image/*" class="hidden" onchange="uploadFotoPerfil(event)"/>
+      </div>
+      <div id="perfilFotoStatus" style="color:rgba(180,120,80,0.7);font-size:11px;margin-top:8px;"></div>
+    </div>
+    <div class="form-group"><label class="form-label">Nome</label><input class="form-inp" id="inpNomePerfil"/></div>
+    <div class="form-group"><label class="form-label">Telefone (opcional)</label><input class="form-inp" id="inpTelefonePerfil" placeholder="(43) 99999-9999"/></div>
+    <div class="card" style="margin-bottom:14px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+        <span class="card-title" style="margin-bottom:0;">Funções</span>
+        <span style="color:var(--c-title);font-size:11px;font-weight:600;cursor:pointer;" onclick="fecharModal('modalPerfil');abrirModalFuncoesMusico(perfilMusicoId, document.getElementById('inpNomePerfil').value)">Gerenciar</span>
+      </div>
+      <div id="perfilFuncoesView" class="card-sub"></div>
+    </div>
+    <div class="modal-actions" id="perfilAcoes">
+      <button class="btn-primary" onclick="salvarPerfil()" style="margin-bottom:0;">Salvar perfil</button>
+      <button class="btn-sec" onclick="fecharModal('modalPerfil')" style="margin-bottom:0;">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<script>const SUPABASE_URL = 'https://ssfzkllzwbhmtkfgxbis.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNzZnprbGx6d2JobXRrZmd4YmlzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI2OTYwMjMsImV4cCI6MjA5ODI3MjAyM30.R-JAS_UzMPq7kYVI4A4TY-0i8CQWP_S5DDMnzcBQCKg';
+const ADM_EMAIL = atob('bG91dm9ybWFkdXJlaXJhMjAyNkBnbWFpbC5jb20=');
+const { createClient } = supabase;
+const _hashParams = new URLSearchParams(window.location.hash.replace('#',''));
+const _tipoAuth = _hashParams.get('type'); 
+const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
+let _modoSenha = false;
+let currentUser = null;
+let isAdmin = false;
+let louvores = [];
+let escalados = [];
+let cultoAtual = null;
+let cifraAtual = null;
+let tomOffset = 0;
+let eventosAgenda = [];
+let diasSelecionados = [];
+let meuMusicoId = null;
+const DIAS_LABEL = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const TEMAS = [
+ { id: 'chama', nome: 'Chama', desc: 'Tema original do app', cor1: '#C01515', cor2: '#8B0D0D' },
+ { id: 'prata', nome: 'Prata', desc: 'Elegante e minimalista', cor1: '#C4C9D1', cor2: '#8A8F99' },
+ { id: 'dourado', nome: 'Dourado', desc: 'Nobre e celebrativo', cor1: '#D4A017', cor2: '#9C7410' },
+];
+let temaAtual = 'chama';
+const TONS = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+async function registrarLog(acao, detalhe='') {
+ if (!currentUser) return;
+ await sb.from('logs').insert({ user_email: currentUser.email, acao, detalhe });
+}
+function mostrarTelaCriarSenha() {
+ _modoSenha = true;
+ window.history.replaceState({}, document.title, window.location.pathname);
+ document.getElementById('loginScreen').style.display = 'none';
+ document.getElementById('criarSenhaScreen').style.display = 'flex';
+}
+async function criarSenha() {
+ const nova = document.getElementById('novaSenha').value;
+ const confirmar = document.getElementById('confirmarSenha').value;
+ if (nova.length < 6) { mostrarMsg('msgCriar','A senha deve ter pelo menos 6 caracteres.','error'); return; }
+ if (nova !== confirmar) { mostrarMsg('msgCriar','As senhas não coincidem.','error'); return; }
+ const btn = document.getElementById('btnCriarSenha');
+ btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>Salvando...';
+ const { data, error } = await sb.auth.updateUser({ password: nova });
+ btn.disabled = false; btn.innerHTML = 'Criar Senha e Entrar';
+ if (error) { mostrarMsg('msgCriar','Erro: '+error.message,'error'); return; }
+ document.getElementById('criarSenhaScreen').style.display = 'none';
+ await iniciarApp(data.user);
+}
+function mostrarMsg(id, texto, tipo) {
+ const el = document.getElementById(id);
+ el.textContent = texto;
+ el.className = 'msg ' + tipo;
+}
+async function fazerLogin() {
+ const email = document.getElementById('emailInp').value.trim();
+ const pass = document.getElementById('passInp').value;
+ if (!email || !pass) { mostrarMsg('msgLogin','Preencha e-mail e senha.','error'); return; }
+ const btn = document.getElementById('btnEntrar');
+ btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>Entrando...';
+ const { data, error } = await sb.auth.signInWithPassword({ email, password: pass });
+ btn.disabled = false; btn.innerHTML = 'Entrar';
+ if (error) {
+ const msgs = {'Invalid login credentials':'E-mail ou senha incorretos.','Email not confirmed':'Confirme seu e-mail.','Too many requests':'Muitas tentativas.'};
+ mostrarMsg('msgLogin', msgs[error.message]||'Erro: '+error.message, 'error');
+ return;
+ }
+ await iniciarApp(data.user);
+}
+async function fazerLogout() {
+ await registrarLog('logout','Saiu do app');
+ _modoSenha = true;
+ await sb.auth.signOut();
+ currentUser = null; isAdmin = false;
+ _modoSenha = false;
+ document.getElementById('appScreen').style.display = 'none';
+ document.getElementById('bottomNav').classList.add('hidden');
+ document.getElementById('emailInp').value = '';
+ document.getElementById('passInp').value = '';
+ document.getElementById('msgLogin').className = 'msg';
+ document.getElementById('loginScreen').style.display = 'flex';
+}
+async function esqueceuSenha() {
+ const email = document.getElementById('emailInp').value.trim();
+ if (!email) { mostrarMsg('msgLogin','Digite seu e-mail acima.','error'); return; }
+ await sb.auth.resetPasswordForEmail(email, { redirectTo: 'https://louvorzao-madureira.netlify.app' });
+ mostrarMsg('msgLogin','Link enviado para seu e-mail!','success');
+}
+async function iniciarApp(user) {
+ currentUser = user;
+ isAdmin = user.email === ADM_EMAIL;
+ document.getElementById('loginScreen').style.display = 'none';
+ document.getElementById('criarSenhaScreen').style.display = 'none';
+ document.getElementById('appScreen').style.display = 'block';
+ document.getElementById('bottomNav').classList.remove('hidden');
+ document.getElementById('topBadge').textContent = isAdmin ? 'ADM' : 'MÚSICO';
+ document.getElementById('dashGreeting').textContent = 'Olá, '+user.email.split('@')[0]+'! 👋';
+ // Todos os usuários logados veem tudo
+ document.getElementById('admCultoSection').classList.remove('hidden');
+ document.getElementById('admRepSection').classList.remove('hidden');
+ document.getElementById('admEscalaSection').classList.remove('hidden');
+ document.getElementById('admWhatsSection').classList.remove('hidden');
+
+ // Somente ADM vê a aba de Logs
+ if (isAdmin) {
+ document.getElementById('navLogs').classList.remove('hidden');
+ }
+ await registrarLog('login','Entrou no app');
+ await getMeuMusicoId();
+ await carregarTema();
+ await carregarDashboard();
+ await carregarLouvores();
+}
+async function getMeuMusicoId() {
+ if (meuMusicoId) return meuMusicoId;
+ const { data } = await sb.from('musicos').select('id, user_id').eq('user_id', currentUser.id).maybeSingle();
+ if (data) { meuMusicoId = data.id; return meuMusicoId; }
+ const { data: todos } = await sb.from('musicos').select('*');
+ if (todos) {
+ const match = todos.find(m => currentUser.email.toLowerCase().includes(m.nome.toLowerCase()) || m.nome.toLowerCase().includes(currentUser.email.split('@')[0].toLowerCase()));
+ if (match) {
+ meuMusicoId = match.id;
+ if (!match.user_id) { await sb.from('musicos').update({ user_id: currentUser.id }).eq('id', match.id); }
+ return meuMusicoId;
+ }
+ }
+ return null;
+}
+function navegar(pagina, idx) {
+ document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+ document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+ document.getElementById('page'+pagina).classList.add('active');
+ document.querySelectorAll('.nav-item')[idx].classList.add('active');
+ if (pagina==='Cifra') carregarListaCifras();
+ if (pagina==='Escala') { carregarEscala(); carregarMusicosFuncoes(); }
+ if (pagina==='Agenda') carregarAgenda();
+ if (pagina==='Logs' && isAdmin) carregarLogs();
+}
+async function carregarDashboard() {
+ await carregarMinistroSemana();
+ document.getElementById('numMusicas').textContent = louvores.length;
+ const { data: mus } = await sb.from('musicos').select('*');
+ document.getElementById('numMusicos').textContent = mus ? mus.length : 0;
+ const { data: cultos } = await sb.from('cultos').select('*').gte('data',hoje()).order('data').limit(1);
+ if (cultos && cultos.length > 0) {
+ cultoAtual = cultos[0];
+ document.getElementById('proximoCulto').innerHTML = `<strong style="color:var(--c-title)">${formatarData(cultoAtual.data)}</strong> — ${cultoAtual.tipo||'Culto'} — Tom: <strong style="color:var(--c-accent)">${cultoAtual.tom_geral||'-'}</strong>`;
+ }
+}
+function getSemana() {
+ const d = new Date(); const dia = d.getDay();
+ const ini = new Date(d); ini.setDate(d.getDate()-dia+(dia===0?-6:1));
+ const fim = new Date(ini); fim.setDate(ini.getDate()+6);
+ return { inicio: ini.toISOString().split('T')[0], fim: fim.toISOString().split('T')[0] };
+}
+async function carregarMinistroSemana() {
+ const { inicio, fim } = getSemana();
+ document.getElementById('ministroSemana').textContent = `${formatarData(inicio)} — ${formatarData(fim)}`;
+ const { data } = await sb.from('ministro_semana').select('*, musicos(nome)').gte('semana_fim',inicio).lte('semana_inicio',fim).limit(1);
+ if (data && data.length > 0) {
+ document.getElementById('ministroNome').textContent = data[0].musicos.nome;
+ document.getElementById('btnAssumir').textContent = data[0].musicos.nome+' é o ministro';
+ document.getElementById('btnAssumir').disabled = true;
+ } else {
+ document.getElementById('ministroNome').textContent = 'Em aberto';
+ document.getElementById('btnAssumir').textContent = 'Assumir esta semana';
+ document.getElementById('btnAssumir').disabled = false;
+ }
+}
+async function assumirMinistro() {
+ const { inicio, fim } = getSemana();
+ const { data: musicos } = await sb.from('musicos').select('*');
+ let musicoId = null;
+ if (musicos) {
+ const match = musicos.find(m => currentUser.email.toLowerCase().includes(m.nome.toLowerCase()) || m.nome.toLowerCase().includes(currentUser.email.split('@')[0].toLowerCase()));
+ musicoId = match ? match.id : musicos[0].id;
+ }
+ if (!musicoId) { alert('Perfil não encontrado. Fale com o ADM.'); return; }
+ document.getElementById('btnAssumir').disabled = true;
+ document.getElementById('btnAssumir').innerHTML = '<span class="spinner"></span>';
+ await sb.from('ministro_semana').insert({ musico_id: musicoId, semana_inicio: inicio, semana_fim: fim });
+ await registrarLog('ministro','Assumiu como Ministro da Semana');
+ await carregarMinistroSemana();
+}
+function abrirModalCulto() { document.getElementById('modalCulto').classList.remove('hidden'); }
+async function salvarCulto() {
+ const data = document.getElementById('inpDataCulto').value;
+ const tipo = document.getElementById('inpTipoCulto').value;
+ const tom = document.getElementById('inpTomCulto').value;
+ if (!data) { alert('Selecione a data.'); return; }
+ const { error } = await sb.from('cultos').insert({ data, tipo, tom_geral: tom });
+ if (error) { alert('Erro: '+error.message); return; }
+ fecharModal('modalCulto');
+ await registrarLog('culto',`Criou culto: ${formatarData(data)} — ${tipo}`);
+ await carregarDashboard();
+}
+async function carregarLouvores() {
+ const { data } = await sb.from('louvores_semana').select('*').order('ordem');
+ louvores = data || [];
+ renderLouvores();
+ document.getElementById('numMusicas').textContent = louvores.length;
+}
+function renderLouvores() {
+ const lista = document.getElementById('listaLouvores');
+ if (!louvores.length) { lista.innerHTML = '<div class="empty"><div class="empty-icon">🎵</div><div class="empty-text">Nenhuma música ainda</div></div>'; return; }
+ lista.innerHTML = louvores.map((l,i) => `
+ <div class="louvor-item">
+ <div class="louvor-num">${i+1}</div>
+ <div class="louvor-info"><div class="louvor-nome">${l.nome}</div><div class="louvor-artista">${l.artista||''}</div></div>
+ <div class="louvor-actions">
+ <span class="louvor-tom">${l.tom}</span>
+ <button class="btn-small" onclick="abrirCifra('${l.id}')">Cifra</button>
+ ${`<button class="btn-danger" onclick="removerLouvor('${l.id}')">✕</button>`}
+ </div>
+ </div>`).join('');
+}
+function abrirModalLouvor() { document.getElementById('modalLouvor').classList.remove('hidden'); }
+async function salvarLouvor() {
+ const nome = document.getElementById('inpNomeLouvor').value.trim();
+ const artista = document.getElementById('inpArtista').value.trim();
+ const tom = document.getElementById('inpTom').value;
+ const url = document.getElementById('inpUrl').value.trim();
+ const cifraTexto = document.getElementById('inpCifra').value.trim();
+ if (!nome) { alert('Digite o nome da música.'); return; }
+ const { data: louvor, error } = await sb.from('louvores_semana').insert({ nome, artista, tom, url_cifra: url, ordem: louvores.length+1 }).select().single();
+ if (error) { alert('Erro: '+error.message); return; }
+ if (cifraTexto && louvor) {
+   await sb.from('cifras').insert({ louvor_id: louvor.id, tom_original: tom, conteudo: cifraTexto, autor: artista });
+ }
+ fecharModal('modalLouvor');
+ document.getElementById('inpNomeLouvor').value='';
+ document.getElementById('inpArtista').value='';
+ document.getElementById('inpUrl').value='';
+ document.getElementById('inpCifra').value='';
+ await registrarLog('repertorio',`Adicionou música: ${nome} (Tom: ${tom})`);
+ await carregarLouvores();
+}
+async function removerLouvor(id) {
+ const l = louvores.find(x=>x.id===id);
+ if (!confirm('Remover "'+(l?l.nome:'esta música')+'"?')) return;
+ await sb.from('louvores_semana').delete().eq('id',id);
+ await registrarLog('repertorio',`Removeu música: ${l?l.nome:id}`);
+ await carregarLouvores();
+}
+function carregarListaCifras() {
+ const lista = document.getElementById('listaCifras');
+ if (!louvores.length) { lista.innerHTML = '<div class="empty"><div class="empty-icon">🎸</div><div class="empty-text">Adicione músicas no Repertório</div></div>'; return; }
+ lista.innerHTML = louvores.map((l,i) => `
+ <div class="louvor-item" onclick="abrirCifra('${l.id}')" style="cursor:pointer;">
+ <div class="louvor-num">${i+1}</div>
+ <div class="louvor-info"><div class="louvor-nome">${l.nome}</div><div class="louvor-artista">${l.artista||''}</div></div>
+ <span class="louvor-tom">${l.tom}</span>
+ </div>`).join('');
+}
+let cifraConteudo = '';
+async function abrirCifra(louvorId) {
+ const l = louvores.find(x=>x.id===louvorId);
+ if (!l) return;
+ cifraAtual = l; tomOffset = 0;
+ document.getElementById('cifraTitulo').textContent = l.nome;
+ document.getElementById('cifraArtista').textContent = l.artista||'';
+ document.getElementById('tomAtual').textContent = l.tom;
+ document.getElementById('cifraBody').innerHTML = '<div style="padding:30px;text-align:center;color:rgba(180,120,80,0.6)"><span class="spinner"></span> Carregando...</div>';
+ document.getElementById('telaConsulta').classList.remove('hidden');
+ const { data } = await sb.from('cifras').select('*').eq('louvor_id', louvorId).limit(1);
+ if (data && data.length > 0) {
+   cifraConteudo = data[0].conteudo;
+   renderCifra(cifraConteudo, 0);
+ } else {
+   cifraConteudo = '';
+   document.getElementById('cifraBody').innerHTML = '<div style="padding:30px;text-align:center;color:rgba(180,120,80,0.5)"><div style="font-size:40px;margin-bottom:12px">🎸</div><div style="font-size:13px">Cifra não cadastrada ainda.</div><div style="font-size:11px;margin-top:8px;opacity:0.7">O ADM pode adicionar a cifra ao editar esta música.</div></div>';
+ }
+ await registrarLog('cifra',`Abriu cifra: ${l.nome} (Tom: ${l.tom})`);
+}
+function renderCifra(texto, offset) {
+ const html = texto.split('\n').map(linha => {
+ if (linha.startsWith('[')) return `<span class="section-tag">${linha}</span>`;
+ return linha.replace(/\b([A-G][#b]?(?:m|maj|dim|aug|sus|add)?[0-9]?)\b/g, match => {
+ const base = match.replace(/m$|maj.*|dim.*|aug.*|sus.*|add.*|[0-9].*/g,'');
+ const idx = TONS.indexOf(base);
+ if (idx===-1||offset===0) return `<span class="chord">${match}</span>`;
+ const novoBase = TONS[((idx+offset)%12+12)%12];
+ return `<span class="chord">${novoBase}${match.slice(base.length)}</span>`;
+ });
+ }).join('\n');
+ document.getElementById('cifraBody').innerHTML = html;
+}
+function transporTom(delta) {
+ tomOffset += delta;
+ const idx = TONS.indexOf(cifraAtual.tom);
+ document.getElementById('tomAtual').textContent = TONS[((idx+tomOffset)%12+12)%12];
+ renderCifra(cifraConteudo, tomOffset);
+ registrarLog('cifra',`Transpos tom: ${cifraAtual.nome} → ${document.getElementById('tomAtual').textContent}`);
+}
+function fecharCifra() { document.getElementById('telaConsulta').classList.add('hidden'); cifraAtual=null; tomOffset=0; }
+async function carregarEscala() {
+ const { data: cultos } = await sb.from('cultos').select('*').gte('data',hoje()).order('data').limit(1);
+ if (!cultos||!cultos.length) {
+ document.getElementById('escalaInfo').textContent='Nenhum culto cadastrado';
+ document.getElementById('listaEscala').innerHTML='<div class="empty"><div class="empty-icon">📅</div><div class="empty-text">Crie um culto primeiro</div></div>';
+ return;
+ }
+ cultoAtual = cultos[0];
+ document.getElementById('escalaInfo').textContent=`${formatarData(cultoAtual.data)} — ${cultoAtual.tipo||'Culto'}`;
+ const { data } = await sb.from('escala').select('*, musicos(nome), funcoes(nome)').eq('culto_id',cultoAtual.id);
+ escalados = data||[];
+ const lista = document.getElementById('listaEscala');
+ if (!escalados.length) { lista.innerHTML='<div class="empty"><div class="empty-icon">📅</div><div class="empty-text">Nenhum músico escalado</div></div>'; return; }
+ lista.innerHTML = escalados.map(e => `
+ <div class="musico-item">
+ <div class="musico-avatar">${e.musicos.nome.charAt(0)}</div>
+ <div class="musico-info"><div class="musico-nome">${e.musicos.nome}</div><div class="musico-funcao">${e.funcoes?e.funcoes.nome:'-'}</div></div>
+ <span class="funcao-badge">${e.funcoes?e.funcoes.nome:'-'}</span>
+ ${`<button class="btn-danger" onclick="removerEscalado('${e.id}','${e.musicos.nome}')">✕</button>`}
+ </div>`).join('');
+}
+let funcoesEscalaSelecionadas = [];
+async function abrirModalEscala() {
+ funcoesEscalaSelecionadas = [];
+ const { data } = await sb.from('musicos').select('*').order('nome');
+ document.getElementById('inpMusico').innerHTML = data.map(m=>`<option value="${m.id}">${m.nome}</option>`).join('');
+ document.getElementById('modalEscala').classList.remove('hidden');
+ await atualizarFuncoesDoMusico();
+}
+async function atualizarFuncoesDoMusico() {
+ funcoesEscalaSelecionadas = [];
+ const musicoId = document.getElementById('inpMusico').value;
+ const box = document.getElementById('chipsFuncaoEscala');
+ if (!musicoId) { box.innerHTML = '<span style="color:rgba(180,120,80,0.6);font-size:12px;">Selecione um músico primeiro</span>'; return; }
+ const { data } = await sb.from('musico_funcoes').select('funcoes(nome)').eq('musico_id', musicoId);
+ let opcoes = (data||[]).map(d=>d.funcoes).filter(Boolean);
+ let aviso = '';
+ if (!opcoes.length) {
+ const { data: todas } = await sb.from('funcoes').select('*').order('nome');
+ opcoes = todas || [];
+ aviso = '<div style="color:rgba(180,120,80,0.6);font-size:11px;margin-bottom:6px;width:100%;">Sem funções definidas para este músico — mostrando todas</div>';
+ }
+ box.innerHTML = aviso + opcoes.map(f=>`<span class="dia-chip" data-funcao="${f.nome}" onclick="toggleFuncaoEscala('${f.nome}',this)">${f.nome}</span>`).join('');
+}
+function toggleFuncaoEscala(nome, el) {
+ const idx = funcoesEscalaSelecionadas.indexOf(nome);
+ if (idx > -1) { funcoesEscalaSelecionadas.splice(idx,1); el.classList.remove('active'); }
+ else { funcoesEscalaSelecionadas.push(nome); el.classList.add('active'); }
+}
+async function carregarMusicosFuncoes() {
+ const { data: musicos } = await sb.from('musicos').select('*, musico_funcoes(funcoes(nome))').order('nome');
+ const lista = document.getElementById('listaMusicosFuncoes');
+ if (!musicos || !musicos.length) { lista.innerHTML = '<div style="color:rgba(180,120,80,0.6);font-size:12px;padding:6px 0;">Nenhum músico cadastrado</div>'; return; }
+ lista.innerHTML = musicos.map(m => {
+ const nomesFuncoes = (m.musico_funcoes||[]).map(mf=>mf.funcoes?mf.funcoes.nome:null).filter(Boolean);
+ const avatarHtml = m.foto_url ? `<img src="${m.foto_url}" style="width:36px;height:36px;border-radius:50%;object-fit:cover;flex-shrink:0;"/>` : `<div class="musico-avatar">${m.nome.charAt(0)}</div>`;
+ return `
+ <div class="musico-item">
+ <div style="display:flex;align-items:center;gap:12px;flex:1;">
+ ${avatarHtml}
+ <div class="musico-info"><div class="musico-nome">${m.nome}</div><div class="musico-funcao">${nomesFuncoes.length?nomesFuncoes.join(', '):'Nenhuma função definida'}</div></div>
+ </div>
+ <button class="btn-small" onclick="abrirModalFuncoesMusico('${m.id}','${m.nome.replace(/'/g,"\\'")}')">Gerenciar</button>
+ </div>`;
+ }).join('');
+}
+let musicoFuncoesEditando = null;
+let funcoesDisponiveis = [];
+let funcoesSelecionadas = [];
+let perfilMusicoId = null;
+async function abrirModalFuncoesMusico(musicoId, musicoNome) {
+ musicoFuncoesEditando = musicoId;
+ document.getElementById('tituloFuncoesMusico').textContent = 'Funções de '+musicoNome;
+ if (!funcoesDisponiveis.length) {
+ const { data } = await sb.from('funcoes').select('*').order('nome');
+ funcoesDisponiveis = data || [];
+ }
+ const { data: atuais } = await sb.from('musico_funcoes').select('funcao_id').eq('musico_id', musicoId);
+ funcoesSelecionadas = (atuais||[]).map(a=>a.funcao_id);
+ renderCheckFuncoes();
+ document.getElementById('modalFuncoesMusico').classList.remove('hidden');
+}
+function renderCheckFuncoes() {
+ const lista = document.getElementById('listaCheckFuncoes');
+ lista.innerHTML = funcoesDisponiveis.map(f => {
+ const ativo = funcoesSelecionadas.includes(f.id);
+ return `<div class="check-row ${ativo?'active':''}" onclick="toggleFuncaoCheck('${f.id}',this)"><div class="check-box">${ativo?'✓':''}</div><span class="check-label">${f.nome}</span></div>`;
+ }).join('');
+}
+function toggleFuncaoCheck(funcaoId, el) {
+ const idx = funcoesSelecionadas.indexOf(funcaoId);
+ if (idx > -1) { funcoesSelecionadas.splice(idx,1); el.classList.remove('active'); el.querySelector('.check-box').textContent=''; }
+ else { funcoesSelecionadas.push(funcaoId); el.classList.add('active'); el.querySelector('.check-box').textContent='✓'; }
+}
+async function salvarFuncoesMusico() {
+ const { data: atuais } = await sb.from('musico_funcoes').select('*').eq('musico_id', musicoFuncoesEditando);
+ const atuaisIds = (atuais||[]).map(a=>a.funcao_id);
+ const paraAdicionar = funcoesSelecionadas.filter(id => !atuaisIds.includes(id));
+ const paraRemover = (atuais||[]).filter(a => !funcoesSelecionadas.includes(a.funcao_id));
+ for (const funcaoId of paraAdicionar) { await sb.from('musico_funcoes').insert({ musico_id: musicoFuncoesEditando, funcao_id: funcaoId }); }
+ for (const reg of paraRemover) { await sb.from('musico_funcoes').delete().eq('id', reg.id); }
+ fecharModal('modalFuncoesMusico');
+ await registrarLog('funcoes','Atualizou funções de um músico');
+ await carregarMusicosFuncoes();
+}
+async function abrirModalPerfil(musicoId) {
+ if (!musicoId) { alert('Não encontramos seu cadastro de músico. Fale com o ADM.'); return; }
+ perfilMusicoId = musicoId;
+ const { data: m } = await sb.from('musicos').select('*, musico_funcoes(funcoes(nome))').eq('id', musicoId).maybeSingle();
+ if (!m) { alert('Perfil não encontrado.'); return; }
+ const podeEditar = isAdmin || musicoId === meuMusicoId;
+ document.getElementById('inpNomePerfil').value = m.nome || '';
+ document.getElementById('inpTelefonePerfil').value = m.telefone || '';
+ document.getElementById('inpNomePerfil').disabled = !podeEditar;
+ document.getElementById('inpTelefonePerfil').disabled = !podeEditar;
+ document.getElementById('perfilBtnCamera').classList.toggle('hidden', !podeEditar);
+ document.getElementById('perfilAcoes').querySelector('.btn-primary').classList.toggle('hidden', !podeEditar);
+ document.getElementById('perfilFotoStatus').textContent = '';
+ const nomesFuncoes = (m.musico_funcoes||[]).map(mf=>mf.funcoes?mf.funcoes.nome:null).filter(Boolean);
+ document.getElementById('perfilFuncoesView').textContent = nomesFuncoes.length ? nomesFuncoes.join(', ') : 'Nenhuma função definida';
+ const avatarWrap = document.getElementById('perfilAvatarWrap');
+ if (m.foto_url) {
+ avatarWrap.innerHTML = '';
+ avatarWrap.style.background = `url('${m.foto_url}') center/cover`;
+ } else {
+ avatarWrap.style.background = '';
+ avatarWrap.textContent = (m.nome||'?').charAt(0);
+ }
+ document.getElementById('modalPerfil').classList.remove('hidden');
+}
+async function uploadFotoPerfil(event) {
+ const file = event.target.files[0];
+ if (!file || !perfilMusicoId) return;
+ const podeEditar = isAdmin || perfilMusicoId === meuMusicoId;
+ if (!podeEditar) return;
+ document.getElementById('perfilFotoStatus').textContent = 'Enviando foto...';
+ const ext = file.name.split('.').pop();
+ const path = `perfis/${perfilMusicoId}.${ext}`;
+ const { error: erroUpload } = await sb.storage.from('assets').upload(path, file, { upsert: true });
+ if (erroUpload) { document.getElementById('perfilFotoStatus').textContent = 'Erro ao enviar: '+erroUpload.message; return; }
+ const { data: urlData } = sb.storage.from('assets').getPublicUrl(path);
+ const fotoUrl = urlData.publicUrl + '?t=' + Date.now();
+ await sb.from('musicos').update({ foto_url: fotoUrl }).eq('id', perfilMusicoId);
+ const avatarWrap = document.getElementById('perfilAvatarWrap');
+ avatarWrap.innerHTML = '';
+ avatarWrap.style.background = `url('${fotoUrl}') center/cover`;
+ document.getElementById('perfilFotoStatus').textContent = 'Foto atualizada!';
+ await registrarLog('perfil','Atualizou foto de perfil');
+ await carregarMusicosFuncoes();
+}
+async function salvarPerfil() {
+ const podeEditar = isAdmin || perfilMusicoId === meuMusicoId;
+ if (!podeEditar) return;
+ const nome = document.getElementById('inpNomePerfil').value.trim();
+ const telefone = document.getElementById('inpTelefonePerfil').value.trim();
+ if (!nome) { alert('Digite o nome.'); return; }
+ await sb.from('musicos').update({ nome, telefone: telefone||null }).eq('id', perfilMusicoId);
+ fecharModal('modalPerfil');
+ await registrarLog('perfil','Atualizou dados do perfil');
+ await carregarMusicosFuncoes();
+}
+async function salvarEscala() {
+ if (!cultoAtual) { alert('Nenhum culto encontrado. Crie um culto primeiro.'); return; }
+ const musicoId = document.getElementById('inpMusico').value;
+ const musicoNome = document.getElementById('inpMusico').selectedOptions[0].text;
+ if (!funcoesEscalaSelecionadas.length) { alert('Selecione ao menos uma função.'); return; }
+ const { data: todasFuncoes } = await sb.from('funcoes').select('*').in('nome', funcoesEscalaSelecionadas);
+ if (!todasFuncoes || !todasFuncoes.length) { alert('Função não encontrada.'); return; }
+ for (const funcao of todasFuncoes) {
+ await sb.from('escala').insert({ culto_id: cultoAtual.id, musico_id: musicoId, funcao_id: funcao.id });
+ }
+ fecharModal('modalEscala');
+ await registrarLog('escala',`Escalou ${musicoNome} como ${funcoesEscalaSelecionadas.join(', ')}`);
+ await carregarEscala();
+}
+async function removerEscalado(id, nome) {
+ if (!confirm('Remover '+nome+' da escala?')) return;
+ await sb.from('escala').delete().eq('id',id);
+ await registrarLog('escala',`Removeu ${nome} da escala`);
+ await carregarEscala();
+}
+async function enviarWhatsApp() {
+ let msg=`🎵 *Louvorzão Madureira*\n`;
+ if (cultoAtual) msg+=`📅 ${formatarData(cultoAtual.data)} — ${cultoAtual.tipo||'Culto'}\n\n`;
+ msg+=`*Escala:*\n`;
+ escalados.forEach(e=>{ msg+=`• ${e.musicos.nome} — ${e.funcoes?e.funcoes.nome:''}\n`; });
+ if (louvores.length) { msg+=`\n*Repertório:*\n`; louvores.forEach((l,i)=>{ msg+=`${i+1}. ${l.nome} (Tom: ${l.tom})\n`; }); }
+ msg+=`\n🔗 https://louvorzao-madureira.netlify.app`;
+ await registrarLog('escala','Enviou escala pelo WhatsApp');
+ window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+}
+async function carregarLogs(filtro='todos') {
+ let query = sb.from('logs').select('*').order('criado_em',{ascending:false}).limit(100);
+ if (filtro!=='todos') query = query.ilike('acao','%'+filtro+'%');
+ const { data } = await query;
+ renderLogs(data||[]);
+}
+function renderLogs(logs) {
+ const lista = document.getElementById('listaLogs');
+ if (!logs.length) { lista.innerHTML='<div class="empty"><div class="empty-icon">📋</div><div class="empty-text">Nenhum log ainda</div></div>'; return; }
+ lista.innerHTML = logs.map(l=>`
+ <div class="log-item">
+ <div class="log-topo">
+ <span class="log-user">${l.user_email.split('@')[0]}</span>
+ <span class="log-hora">${formatarDataHora(l.criado_em)}</span>
+ </div>
+ <div class="log-acao">${iconeAcao(l.acao)} ${l.acao}</div>
+ ${l.detalhe?`<div class="log-detalhe">${l.detalhe}</div>`:''}
+ </div>`).join('');
+}
+function filtrarLogs(tipo, btn) {
+ document.querySelectorAll('.log-filtro').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+ carregarLogs(tipo==='todos'?'todos':tipo);
+}
+function iconeAcao(acao) {
+ if (acao.includes('login')) return '🔐';
+ if (acao.includes('logout')) return '🚪';
+ if (acao.includes('cifra')) return '🎸';
+ if (acao.includes('repertorio')) return '🎵';
+ if (acao.includes('escala')) return '📅';
+ if (acao.includes('ministro')) return '👑';
+ if (acao.includes('culto')) return '⛪';
+ return '📌';
+}
+function toggleRecorrente() {
+ const toggle = document.getElementById('recorrenteToggle');
+ const dot = document.getElementById('recorrenteDot');
+ const box = document.getElementById('diasSemanaBox');
+ const ativo = toggle.dataset.ativo === '1';
+ toggle.dataset.ativo = ativo ? '0' : '1';
+ toggle.style.background = ativo ? 'var(--c-accent-a3)' : 'var(--c-accent)';
+ dot.style.left = ativo ? '2px' : '18px';
+ box.classList.toggle('hidden', ativo);
+}
+function toggleDia(i, btn) {
+ const idx = diasSelecionados.indexOf(i);
+ if (idx > -1) { diasSelecionados.splice(idx,1); btn.classList.remove('active'); }
+ else { diasSelecionados.push(i); btn.classList.add('active'); }
+}
+function abrirModalAgenda() {
+ diasSelecionados = [];
+ document.getElementById('inpNomeEvento').value = '';
+ document.getElementById('inpLocalEvento').value = '';
+ document.getElementById('inpObsEvento').value = '';
+ document.getElementById('inpDataEvento').value = '';
+ document.getElementById('inpHorarioEvento').value = '';
+ document.getElementById('inpCategoriaEvento').value = 'Culto';
+ document.getElementById('recorrenteToggle').dataset.ativo = '0';
+ document.getElementById('recorrenteToggle').style.background = 'var(--c-accent-a3)';
+ document.getElementById('recorrenteDot').style.left = '2px';
+ document.getElementById('diasSemanaBox').classList.add('hidden');
+ document.querySelectorAll('.dia-chip').forEach(b=>b.classList.remove('active'));
+ document.getElementById('modalAgenda').classList.remove('hidden');
+}
+async function salvarEvento() {
+ const nome = document.getElementById('inpNomeEvento').value.trim();
+ const categoria = document.getElementById('inpCategoriaEvento').value;
+ const data = document.getElementById('inpDataEvento').value;
+ const horario = document.getElementById('inpHorarioEvento').value;
+ const local = document.getElementById('inpLocalEvento').value.trim();
+ const observacao = document.getElementById('inpObsEvento').value.trim();
+ const recorrente = document.getElementById('recorrenteToggle').dataset.ativo === '1';
+ if (!nome) { alert('Digite o nome do evento.'); return; }
+ if (!data) { alert('Selecione a data.'); return; }
+ if (recorrente && diasSelecionados.length === 0) { alert('Selecione ao menos um dia da semana.'); return; }
+ const musicoId = await getMeuMusicoId();
+ const diasParaSalvar = recorrente ? diasSelecionados : [null];
+ for (const dia of diasParaSalvar) {
+ const payload = { nome, categoria, data, horario: horario||null, local: local||null, observacao: observacao||null, recorrente, dia_semana_recorrencia: dia, criado_por: musicoId };
+ const { error } = await sb.from('eventos_agenda').insert(payload);
+ if (error) { alert('Erro: '+error.message); return; }
+ }
+ fecharModal('modalAgenda');
+ await registrarLog('agenda',`Criou evento: ${nome}`);
+ await carregarAgenda();
+}
+async function carregarAgenda() {
+ const { data } = await sb.from('eventos_agenda').select('*, musicos(nome)').order('data');
+ eventosAgenda = data || [];
+ renderAgenda('todos');
+}
+function categoriaSlug(cat) {
+ return (cat||'outro').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+}
+function renderAgenda(filtro) {
+ filtro = filtro || 'todos';
+ const lista = document.getElementById('listaAgenda');
+ let itens = eventosAgenda.filter(e => filtro==='todos' || e.categoria===filtro);
+ itens = itens.filter(e => e.recorrente || e.data >= hoje());
+ if (!itens.length) { lista.innerHTML = '<div class="empty"><div class="empty-icon">🗓️</div><div class="empty-text">Nenhum evento ainda</div></div>'; return; }
+ lista.innerHTML = itens.map(e => {
+ const d = new Date(e.data+'T00:00:00');
+ const diaLabel = e.recorrente ? DIAS_LABEL[e.dia_semana_recorrencia] : d.toLocaleDateString('pt-BR',{weekday:'short'}).replace('.','').toUpperCase();
+ const numLabel = e.recorrente ? DIAS_LABEL[e.dia_semana_recorrencia] : d.getDate();
+ const metaPartes = [e.recorrente ? 'Recorrente toda '+DIAS_LABEL[e.dia_semana_recorrencia] : formatarData(e.data)];
+ if (e.horario) metaPartes.push(e.horario.slice(0,5));
+ if (e.local) metaPartes.push(e.local);
+ const podeEditar = isAdmin || (meuMusicoId && e.criado_por === meuMusicoId);
+ return `
+ <div class="agenda-item">
+ <div class="agenda-data"><div class="agenda-data-dia">${diaLabel}</div><div class="agenda-data-num">${numLabel}</div></div>
+ <div class="agenda-info">
+ <div class="agenda-nome">${e.nome}</div>
+ <div class="agenda-meta">${metaPartes.join(' · ')}</div>
+ <div class="agenda-criador">Cadastrado por ${e.musicos ? e.musicos.nome : '—'}</div>
+ ${podeEditar ? `<div class="agenda-actions"><button class="btn-danger" onclick="removerEvento('${e.id}')">Excluir</button></div>` : ''}
+ </div>
+ <span class="agenda-cat agenda-cat-${categoriaSlug(e.categoria)}">${e.categoria}</span>
+ </div>`;
+ }).join('');
+}
+function filtrarAgenda(cat, btn) {
+ document.querySelectorAll('#pageAgenda .log-filtro').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+ renderAgenda(cat);
+}
+async function removerEvento(id) {
+ const e = eventosAgenda.find(x=>x.id===id);
+ if (!confirm('Excluir "'+(e?e.nome:'este evento')+'"?')) return;
+ await sb.from('eventos_agenda').delete().eq('id',id);
+ await registrarLog('agenda',`Removeu evento: ${e?e.nome:id}`);
+ await carregarAgenda();
+}
+function aplicarTema(id) {
+ temaAtual = id;
+ document.documentElement.setAttribute('data-tema', id === 'chama' ? '' : id);
+}
+async function carregarTema() {
+ if (!meuMusicoId) { aplicarTema('chama'); return; }
+ const { data } = await sb.from('musicos').select('tema').eq('id', meuMusicoId).single();
+ aplicarTema(data && data.tema ? data.tema : 'chama');
+}
+function abrirModalTema() {
+ renderListaTemas();
+ document.getElementById('modalTema').classList.remove('hidden');
+}
+function renderListaTemas() {
+ const lista = document.getElementById('listaTemas');
+ lista.innerHTML = TEMAS.map(t => `
+ <div class="tema-item ${t.id===temaAtual?'active':''}" onclick="selecionarTema('${t.id}')">
+ <div class="tema-bolinha" style="background:linear-gradient(135deg,${t.cor1},${t.cor2});"></div>
+ <div class="tema-info"><div class="tema-nome">${t.nome}</div><div class="tema-desc">${t.desc}</div></div>
+ ${t.id===temaAtual ? '<span class="tema-check">✓</span>' : ''}
+ </div>`).join('');
+}
+async function selecionarTema(id) {
+ aplicarTema(id);
+ renderListaTemas();
+ if (meuMusicoId) {
+ await sb.from('musicos').update({ tema: id }).eq('id', meuMusicoId);
+ await registrarLog('tema',`Trocou para o tema: ${id}`);
+ }
+}
+function hoje() { return new Date().toISOString().split('T')[0]; }
+function formatarData(d) { const [a,m,dd]=d.split('-'); return `${dd}/${m}/${a}`; }
+function formatarDataHora(iso) {
+ const d = new Date(iso);
+ return `${d.toLocaleDateString('pt-BR')} ${d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}`;
+}
+function fecharModal(id) { document.getElementById(id).classList.add('hidden'); }
+sb.auth.onAuthStateChange(async (event, session) => {
+ if (event === 'PASSWORD_RECOVERY') {
+   _modoSenha = true;
+   window.history.replaceState({}, document.title, window.location.pathname);
+   document.getElementById('loginScreen').style.display = 'none';
+   document.getElementById('criarSenhaScreen').style.display = 'flex';
+ } else if (event === 'SIGNED_OUT') {
+   currentUser = null;
+   isAdmin = false;
+   document.getElementById('appScreen').style.display = 'none';
+   document.getElementById('bottomNav').classList.add('hidden');
+   document.getElementById('criarSenhaScreen').style.display = 'none';
+   document.getElementById('loginScreen').style.display = 'flex';
+ }
+});
+(async () => {
+ const { data } = await sb.auth.getSession();
+ if (data.session) await iniciarApp(data.session.user);
+})();</script>
+</body>
+</html>
